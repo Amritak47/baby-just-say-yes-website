@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://www.babyjustsayyes.com.au/sitemap.xml
