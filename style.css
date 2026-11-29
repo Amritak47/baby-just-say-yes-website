@@ -277,3 +277,10 @@ details[open]{box-shadow:0 10px 30px rgba(212,104,143,.14)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.arch img,.mini,.spark{animation:none}}
+/* photo page headers */
+.phead.photo{position:relative;padding:120px 0 104px;color:#fff;background:linear-gradient(rgba(40,30,38,.5),rgba(40,30,38,.62)),var(--bg) var(--pos,center)/cover}
+.phead.photo h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.phead.photo .script{color:var(--pink)}
+.phead.photo p,.phead.photo .crumbs{color:#f3e7ed}
+.phead.photo .crumbs a{color:#fff}
+@media(max-width:700px){.phead.photo{padding:84px 0 72px}}
