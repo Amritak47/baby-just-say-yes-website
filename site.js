@@ -43,7 +43,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
-  // Enquiry form: sends to Formspree once a real form ID is set in the form's action
+  // Enquiry form: sends via FormSubmit (formsubmit.co) to the address in the form's action
   var form = document.getElementById('f');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -54,15 +54,12 @@
         thanks.innerHTML = msg;
         thanks.style.display = 'block';
       };
-      if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
-        done('Thank you! Online enquiries are almost ready.<br><small>For now, please message Leash on <a href="https://www.instagram.com/babyjustsayyes__/" target="_blank" rel="noopener">Instagram @babyjustsayyes__</a></small>');
-        return;
-      }
       var btn = form.querySelector('button');
       btn.disabled = true; btn.textContent = 'Sending...';
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-        .then(function (r) {
-          if (!r.ok) throw new Error();
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (String(j.success) !== 'true') throw new Error(j.message || 'failed');
           done('Thank you! Leash will be in touch within 48 hours. <span class="script">x</span>');
         })
         .catch(function () {
